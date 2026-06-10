@@ -34,7 +34,7 @@ dw_list_folders <- function(api_key = "environment"){
   }
 
   out <- do.call(rbind, lapply(folders, function(f) {
-    data.frame(
+    df <- data.frame(
       id          = f$id %||% NA_character_,
       name        = f$name %||% NA_character_,
       type        = f$type %||% NA_character_,
@@ -43,6 +43,11 @@ dw_list_folders <- function(api_key = "environment"){
       chartCount  = length(f$charts),
       stringsAsFactors = FALSE
     )
+
+    # Add after data.frame() creation so the list stays one cell, not multiple columns.
+    df$charts = list(f$charts)
+
+    df
   }))
 
   return(out)
