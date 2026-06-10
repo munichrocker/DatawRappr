@@ -59,7 +59,47 @@ dw_list_charts <- function(api_key = "environment", userId = NULL, published = N
     }
   }
 
-  out <- do.call(rbind, lapply(all_charts, function(x) as.data.frame(x, stringsAsFactors = FALSE)))
+  # Helper function to handle lists of different lengths
+
+  chart_to_row <- function(x) {
+    x <- lapply(x, function(v) {
+      # Prevent zero-length fields from creating a 0-row data frame.
+      if (is.null(v) || length(v) == 0) {
+        NA
+      } else if (is.atomic(v) && length(v) == 1) {
+        v
+      } else {
+        # Preserve nested values or multi-value fields without expanding rows.
+        I(list(v))
+      }
+    })
+
+    as.data.frame(
+      x,
+      stringsAsFactors = FALSE,
+      check.names = FALSE,
+      optional = TRUE
+    )
+  }
+
+
+  out <- {
+    rows <- lapply(all_charts, chart_to_row)
+
+    # Charts can have different fields, so collect the full column set first.
+    all_names <- unique(unlist(lapply(rows, names)))
+
+    rows <- lapply(rows, function(row) {
+      # Add absent fields as NA so all rows can be bound safely.
+      missing <- setdiff(all_names, names(row))
+      row[missing] <- NA
+      row[all_names]
+    })
+
+    out <- do.call(rbind, rows)
+    row.names(out) <- NULL
+    out
+  }
 
   return(out)
 
