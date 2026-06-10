@@ -11,7 +11,8 @@ dw_list_charts(
   search = NULL,
   order = "DESC",
   orderBy = "createdAt",
-  limit = NULL
+  limit = NULL,
+  fetch_all = FALSE
 )
 }
 \arguments{
@@ -27,12 +28,13 @@ dw_list_charts(
 
 \item{orderBy}{Optional. A string. Is set to "createdAt" by default. Might be changed to: "id", "email", "name".}
 
-\item{limit}{Optional. A numeric. Defaults to 100. Number of charts to be retrieved.}
+\item{limit}{Optional. A numeric. Defaults to 100. Number of charts to be retrieved per page.}
+
+\item{fetch_all}{Optional. Logical, defaults to FALSE. If TRUE, automatically paginates to retrieve all charts beyond the limit.}
 }
 \value{
-A tibble of all created charts. Not including all metadata, which can be retrievd for a single chart using \code{\link{dw_retrieve_chart_metadata}}.
+A data.frame of all created charts. Not including all metadata, which can be retrievd for a single chart using \code{\link{dw_retrieve_chart_metadata}}.
 \item{total}{Total number of created charts.}
-\item{next}{Returns the API-call for the next page}
 }
 \description{
 Returns all created Datawrapper charts by the current user.
@@ -42,6 +44,8 @@ Returns all created Datawrapper charts by the current user.
 \dontrun{dw_list_charts("aBcDE")} # uses the preset key in the .Renviron-file
 
 \dontrun{response_list <- dw_list_charts()} # save list of charts into variable
+
+\dontrun{response_list <- dw_list_charts(fetch_all = TRUE)} # retrieve all charts with pagination
 
 }
 \author{

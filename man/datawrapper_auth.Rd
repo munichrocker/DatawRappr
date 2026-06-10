@@ -4,12 +4,14 @@
 \alias{datawrapper_auth}
 \title{Set Datawrapper-API-Key to system environment}
 \usage{
-datawrapper_auth(api_key, overwrite = FALSE)
+datawrapper_auth(api_key, overwrite = FALSE, path = "~")
 }
 \arguments{
 \item{api_key}{Required. A character string, containing the API-Key.}
 
 \item{overwrite}{Optional. Should an existing key be overwritten? Defaults to \emph{FALSE}.}
+
+\item{path}{Optional. Directory where the \code{.Renviron} file should be written. Defaults to \code{"~"} (home directory). Use \code{"."} to write a project-level \code{.Renviron} in the working directory.}
 }
 \value{
 A Message in the command line.
@@ -18,13 +20,15 @@ A Message in the command line.
 Adds Environment Key \code{DW_KEY} to your local \code{.Renviron} file to be available on Startup.
 }
 \note{
-This is a very simple function that adds the API-key to the .Renviron-file in the user's home folder. If a key already exists and the user requests to, it will get replaced.
+This is a very simple function that adds the API-key to the .Renviron-file. If a key already exists and the user requests to, it will get replaced.
 }
 \examples{
 
 \dontrun{datawrapper_auth(api_key = "1234ABC")}
 
 \dontrun{datawrapper_auth(api_key = "1234ABC", overwrite = TRUE)}
+
+\dontrun{datawrapper_auth(api_key = "1234ABC", path = ".")} # project-level .Renviron
 
 }
 \author{

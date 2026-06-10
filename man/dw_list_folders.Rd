@@ -10,7 +10,7 @@ dw_list_folders(api_key = "environment")
 \item{api_key}{Optional. A Datawrapper-API-key as character string. Defaults to "environment" - tries to automatically retrieve the key that's stored in the .Reviron-file by \code{\link{datawrapper_auth}}.}
 }
 \value{
-Returns a large list of all folders, created by user or team, which then includes all folders with their designated charts.
+A data.frame with columns: id, name, type, parentId, teamId, chartCount.
 }
 \description{
 \lifecycle{maturing}
