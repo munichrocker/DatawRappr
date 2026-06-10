@@ -35,7 +35,7 @@ dw_handle_errors <- function(r) {
   if (httr::http_type(r) == "application/json") {
     parsed <- jsonlite::fromJSON(httr::content(r, "text"), simplifyVector = FALSE)
 
-    if (length(parsed[["data"]]) > 1) {
+    if (!is.null(parsed[["data"]]) && !is.list(parsed[["data"]])) {
       parsed[["data"]] <- list(parsed[["data"]])
     }
 

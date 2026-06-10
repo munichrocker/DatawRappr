@@ -5,22 +5,25 @@
 #' @md
 #' @param api_key Required. A character string, containing the API-Key.
 #' @param overwrite Optional. Should an existing key be overwritten? Defaults to \emph{FALSE}.
+#' @param path Optional. Directory where the `.Renviron` file should be written. Defaults to `"~"` (home directory). Use `"."` to write a project-level `.Renviron` in the working directory.
 #'
 #' @return A Message in the command line.
 #' @author Benedict Witzenberger
-#' @note This is a very simple function that adds the API-key to the .Renviron-file in the user's home folder. If a key already exists and the user requests to, it will get replaced.
+#' @note This is a very simple function that adds the API-key to the .Renviron-file. If a key already exists and the user requests to, it will get replaced.
 #' @examples
 #'
 #' \dontrun{datawrapper_auth(api_key = "1234ABC")}
 #'
 #' \dontrun{datawrapper_auth(api_key = "1234ABC", overwrite = TRUE)}
 #'
+#' \dontrun{datawrapper_auth(api_key = "1234ABC", path = ".")} # project-level .Renviron
+#'
 #' @rdname datawrapper_auth
 #' @export
-datawrapper_auth <- function(api_key, overwrite = FALSE) {
+datawrapper_auth <- function(api_key, overwrite = FALSE, path = "~") {
 
-  # Access global environment file:
-  filename <- paste0(Sys.getenv("HOME"), "/.Renviron")
+  # Access environment file in the specified path:
+  filename <- file.path(path.expand(path), ".Renviron")
 
   if (!file.exists(filename)) { # create .Renviron, if it doesn't exist
     file.create(filename)

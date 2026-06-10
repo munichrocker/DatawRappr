@@ -61,7 +61,7 @@ dw_create_symbol_map <- function(basemap_id,
 
   call_body <- list(metadata = list())
 
-  call_body <- rlist::list.append(call_body, type = "d3-maps-symbols")
+  call_body <- c(call_body, list(type = "d3-maps-symbols"))
 
   call_body$metadata$axes <- list(
     "lat" = lat_col,
@@ -81,8 +81,8 @@ dw_create_symbol_map <- function(basemap_id,
     )
   }
 
-  if (title != "") {call_body <- rlist::list.append(call_body, title = title)}
-  if (folderId != "") {call_body <- rlist::list.append(call_body, folderId = folderId)}
+  if (title != "") {call_body <- c(call_body, list(title = title))}
+  if (folderId != "") {call_body <- c(call_body, list(folderId = folderId))}
 
   # Call to API:
   parsed <- dw_call_api("POST", "https://api.datawrapper.de/v3/charts", httr::add_headers(Authorization = paste("Bearer", api_key, sep = " ")),
@@ -100,11 +100,3 @@ dw_create_symbol_map <- function(basemap_id,
   )
 }
 
-#' @export
-
-print.dw_chart <- function(x, ...) {
-  message("<Datawrapper ", x$path, ">\n", sep = "")
-  message("Chart-ID: ", x$id, "\n", sep = "")
-  str(x$content)
-  invisible(x)
-}

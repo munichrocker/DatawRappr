@@ -27,10 +27,18 @@ dw_data_from_chart <- function(chart_id, api_key = "environment") {
 
   url <- paste0("https://api.datawrapper.de/v3/charts/", chart_id, "/data")
 
-  x <- dw_call_api("GET", url, httr::add_headers(Authorization = paste("Bearer", api_key, sep = " ")), .DATAWRAPPR_UA, enforce_json_response=F)
+  r <- dw_call_api("GET", url, httr::add_headers(Authorization = paste("Bearer", api_key, sep = " ")), .DATAWRAPPR_UA,
+                   enforce_json_response = FALSE, return_raw_response = TRUE)
 
-  x <- as.data.frame(x)
+  ct <- httr::headers(r)[["content-type"]]
+  raw_text <- httr::content(r, as = "text", encoding = "UTF-8")
 
-  return(x)
+  if (grepl("tsv|tab-separated", ct %||% "")) {
+    x <- readr::read_tsv(raw_text, show_col_types = FALSE)
+  } else {
+    x <- readr::read_csv(raw_text, show_col_types = FALSE)
+  }
+
+  return(as.data.frame(x))
 
 }

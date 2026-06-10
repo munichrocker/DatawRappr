@@ -81,11 +81,3 @@ dw_publish_chart <- function(chart_id, api_key = "environment", return_urls = TR
   }
 }
 
-#' @export
-
-print.dw_chart <- function(x, ...) {
-  message("<Datawrapper ", x$path, ">\n", sep = "")
-  message("Chart-ID: ", x$id, "\n", sep = "")
-  str(x$content)
-  invisible(x)
-}

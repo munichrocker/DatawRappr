@@ -149,9 +149,9 @@ dw_edit_chart <- function(chart_id, api_key = "environment", title = NULL, intro
   call_body <- list(metadata = list())
 
   # change only specified parts of existing data
-  if (!is.null(title)) {call_body <- rlist::list.append(call_body, title = title)}
-  if (!is.null(type)) {call_body <- rlist::list.append(call_body, type = type)}
-  if (!is.null(folderId)) {call_body <- rlist::list.append(call_body, folderId = folderId)}
+  if (!is.null(title)) {call_body <- c(call_body, list(title = title))}
+  if (!is.null(type)) {call_body <- c(call_body, list(type = type))}
+  if (!is.null(folderId)) {call_body <- c(call_body, list(folderId = folderId))}
 
   if (!is.null(intro)) {call_body$metadata$describe$intro <- intro}
   if (!is.null(annotate)) {call_body$metadata$annotate$notes <- annotate}

@@ -35,8 +35,7 @@ dw_test_key <- function(api_key = "environment") {
   structure(
     list(
       content = parsed,
-      path = "https://api.datawrapper.de/v3/me",
-      response = r
+      path = "https://api.datawrapper.de/v3/me"
     ),
     class = "dw_user"
   )
@@ -46,8 +45,6 @@ dw_test_key <- function(api_key = "environment") {
 
 print.dw_user <- function(x, ...) {
   message("<Datawrapper ", x$path, ">\n", sep = "")
-  message("Response:\n")
-  str(x$response)
   message("Content:\n")
   str(x$content)
   invisible(x)

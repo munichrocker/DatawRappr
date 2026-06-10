@@ -59,10 +59,10 @@ dw_create_chart <- function(api_key = "environment", title = NULL, type = NULL, 
 
   call_body <- list(metadata = list())
 
-  if (!is.null(title)) {call_body <- rlist::list.append(call_body, title = title)}
-  if (!is.null(type)) {call_body <- rlist::list.append(call_body, type = type)}
-  if (!is.null(folderId)) {call_body <- rlist::list.append(call_body, folderId = folderId)}
-  if (!is.null(theme)) {call_body <- rlist::list.append(call_body, theme = theme)}
+  if (!is.null(title)) {call_body <- c(call_body, list(title = title))}
+  if (!is.null(type)) {call_body <- c(call_body, list(type = type))}
+  if (!is.null(folderId)) {call_body <- c(call_body, list(folderId = folderId))}
+  if (!is.null(theme)) {call_body <- c(call_body, list(theme = theme))}
 
   parsed <- dw_call_api("POST", "https://api.datawrapper.de/v3/charts", httr::add_headers(Authorization = paste("Bearer", api_key, sep = " ")),
                   body = call_body, encode = "json", .DATAWRAPPR_UA)

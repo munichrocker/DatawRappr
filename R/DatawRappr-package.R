@@ -5,7 +5,7 @@
 #' \if{html}{\figure{logo.png}{options: align="right" style="width:125px; height:145px; padding-top:16px"}}
 #'
 #'
-#' @import httr rlist
+#' @import httr
 #' @importFrom jsonlite fromJSON
 #' @importFrom magick image_read
 #' @keywords internal

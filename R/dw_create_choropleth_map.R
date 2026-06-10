@@ -63,7 +63,7 @@ dw_create_choropleth_map <- function(basemap_id, basemap_value,
 
   call_body <- list(metadata = list())
 
-  call_body <- rlist::list.append(call_body, type = "d3-maps-choropleth")
+  call_body <- c(call_body, list(type = "d3-maps-choropleth"))
 
   call_body$metadata$axes <- list("keys" = keys_col, "values" = values_col)
   call_body$metadata$visualize <- list("basemap" = basemap_id, "map-key-attr" = basemap_value)
@@ -79,8 +79,8 @@ dw_create_choropleth_map <- function(basemap_id, basemap_value,
     )
   }
 
-  if (!is.null(title)) {call_body <- rlist::list.append(call_body, title = title)}
-  if (!is.null(folderId)) {call_body <- rlist::list.append(call_body, folderId = folderId)}
+  if (!is.null(title)) {call_body <- c(call_body, list(title = title))}
+  if (!is.null(folderId)) {call_body <- c(call_body, list(folderId = folderId))}
 
   # Call to API:
   parsed <- dw_call_api("POST", "https://api.datawrapper.de/v3/charts", httr::add_headers(Authorization = paste("Bearer", api_key, sep = " ")),
@@ -98,11 +98,3 @@ dw_create_choropleth_map <- function(basemap_id, basemap_value,
   )
 }
 
-#' @export
-
-print.dw_chart <- function(x, ...) {
-  message("<Datawrapper ", x$path, ">\n", sep = "")
-  message("Chart-ID: ", x$id, "\n", sep = "")
-  str(x$content)
-  invisible(x)
-}

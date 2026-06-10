@@ -53,12 +53,5 @@ dw_copy_chart <- function(copy_from, api_key = "environment") {
 
 }
 
-#' @export
 
-print.dw_chart <- function(x, ...) {
-  message("<Datawrapper ", x$path, ">\n", sep = "")
-  message("Chart-ID: ", x$id, "\n", sep = "")
-  str(x$content)
-  invisible(x)
-}
 
